@@ -15,7 +15,11 @@ data$interviewer <- factor(data$interviewer)
 
 outcomes <- c(
   "septic", "sewer_network", "benefit_or_retirement",
-  "social_transfer", "low_income", "unemployed"
+  "social_transfer", "low_income", "unemployed", "cadunico",
+  "difficult_access", "health_problem", "community_engagement",
+  "manual_skill", "housing_risk", "domestic_violence",
+  "waste_separation", "hypertension", "recycling", "artistic_skill",
+  "water_network", "burning", "diabetes"
 )
 
 analyze_outcome <- function(outcome) {
@@ -66,6 +70,7 @@ analyze_outcome <- function(outcome) {
 }
 
 results <- do.call(rbind, lapply(outcomes, analyze_outcome))
+results$t17_q_bh <- p.adjust(results$t17_p, method = "BH")
 results$satt_q_bh <- p.adjust(results$satt_p, method = "BH")
 write.csv(results, args[[2]], row.names = FALSE)
 print(results, digits = 10)

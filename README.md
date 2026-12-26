@@ -39,6 +39,8 @@ A pasta `analysis` contém os scripts necessários para regenerar as estatístic
 
 Seu objetivo é garantir a total transparência metodológica, permitindo que a análise de dados, cálculos de vulnerabilidade/capacidade e as comparações (Estudos 1, 2, 3 e 4) possam ser auditados e reproduzidos por terceiros.
 
+A especificação, os resultados completos e as limitações dos modelos ajustados para os vinte indicadores prespecificados estão na subseção [Modelos ajustados para os 20 indicadores prespecificados](analysis/README.md#5-modelos-ajustados-para-os-20-indicadores-prespecificados).
+
 ### Como auditar
 
 1. Navegue até a pasta `analysis`:

@@ -13,6 +13,7 @@ from typing import Any, Iterable, Mapping, Optional
 
 import numpy as np
 import pandas as pd
+from scipy.stats import t as student_t
 
 
 def normalize_text(value: Any) -> str:
@@ -409,14 +410,17 @@ def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = 
     position = names.index("interface_porta_a_porta")
     estimate = float(beta[position])
     std_error = float(math.sqrt(max(covariance[position, position], 0)))
-    z = estimate / std_error if std_error else np.nan
+    statistic = estimate / std_error if std_error else np.nan
+    reference_df = cluster_count - 1
+    critical = float(student_t.ppf(0.975, df=reference_df))
     return {
         "n": int(len(model_data)),
         "clusters": cluster_count,
         "or": math.exp(estimate),
-        "ci_low": math.exp(estimate - 1.96 * std_error),
-        "ci_high": math.exp(estimate + 1.96 * std_error),
-        "p": math.erfc(abs(z) / math.sqrt(2)) if not math.isnan(z) else np.nan,
+        "ci_low": math.exp(estimate - critical * std_error),
+        "ci_high": math.exp(estimate + critical * std_error),
+        "p": float(2 * student_t.sf(abs(statistic), df=reference_df)) if not math.isnan(statistic) else np.nan,
+        "reference_df": reference_df,
         "converged": True,
     }
 
@@ -484,16 +488,19 @@ def _descriptive(january: pd.DataFrame) -> dict[str, Any]:
 
 def _study_2(january: pd.DataFrame) -> dict[str, Any]:
     common = january.loc[january["territory"].notna()].copy()
-    outcomes = STUDY_1_OUTCOMES[:6]
     results = []
-    for outcome, label in outcomes:
+    for outcome, label in STUDY_1_OUTCOMES:
         result = _cluster_logit(common, outcome)
         result.update({"outcome": outcome, "label": label})
         results.append(result)
+    q_values = _bh([float(result["p"]) for result in results])
+    for result, q_value in zip(results, q_values):
+        result["q"] = q_value
     return {
         "model": "logit(outcome ~ interface + territory + interviewer + submission_hour)",
         "sample": "five normalized territories with support in both interfaces",
         "standard_errors": "sandwich covariance clustered by normalized interviewer",
+        "multiple_testing": "Benjamini-Hochberg over all 20 prespecified outcomes",
         "results": results,
     }
 
