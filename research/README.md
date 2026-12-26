@@ -1,0 +1,15 @@
+# Territorial Evidence Audit • v1.0.0-sbsi2027
+
+Start with the [article](TEA.pdf). Use the following files to check its findings.
+
+**A.csv • January.** A means event/public space and B means household/district. Counts are selected responses and n is the item denominator. Differences are B minus A in percentage points (pp). Intervals use Newcombe method 10. Tests compare two proportions with pooled variance. The q column uses Benjamini–Hochberg across twenty tests.
+
+The cc_ columns repeat comparisons on the complete cases. The cc_or and cc_ci columns come from the configuration-only logistic model on those same cases. excluded_positive and excluded_valid_n describe valid answers left out. adj_ denotes a model including territory, interviewer and centered submission hour. The standardized difference averages the two sets of predicted probabilities over identical covariates. Clustered delta-method intervals use 17 degrees of freedom. The satt_ and cr2_ columns come from the archived R output. Each adjusted family uses a separate correction across twenty tests.
+
+The iteration limit is 100 and the maximum coefficient update must fall below 1e-8. The separation check uses linear programming. A nonnegative signed margin with at least one positive value signals separation. We test whether all margins can be strictly positive. Eleven fits showed quasi-complete separation. Retained values in those rows are computational diagnostics only. They cannot support inference. sparse_interviewers counts groups with fewer than five positive or fewer than five negative responses. loo_ summarizes full-rank converged refits omitting one interviewer at a time. Blank limits mean no usable refits. ridge_or minimizes summed negative log likelihood plus half the sum of squared slopes. The intercept is unpenalized. These exploratory fits do not replace the original test family.
+
+**B.csv and B.svg • July minus January.** A means January and B July. The 23 comparisons form a separate exploratory family. For B_geography.csv, group by july_records before calculating correlations from the two columns of proportions. The 75-record subset retains explicit municipality matches. The 82-record subset includes seven blanks. B.csv also includes one neighboring municipality. The additional subset corrections are descriptive sensitivity checks.
+
+**C.csv** distinguishes the December check from the August search. Locator numbers refer to PDF pages. Passage summaries are paraphrases. **D.md** explains how to fill audit.csv. See examples.csv for two worked cases. **E.md and E.csv** reconstruct selected instrument fields. **F.json** shows proposed metadata. **G.csv** is an empty second-review worksheet. **H.md** covers reproducibility and limits. disclosure_risk_audit.md documents the privacy assessment.
+
+To regenerate the main tables in a checkout, run python -m analysis.reproduce from the project root after installing analysis/requirements.txt. The aggregate archive omits individual data. No rights to redistribute the underlying survey records are granted.

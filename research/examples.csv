@@ -1,0 +1,11 @@
+﻿case,transition,source,locator,evidence_status,finding,limit,action,reviewer,date
+Saneamento,T1,A,fossa_reported,Partially verified,"17,5 pp em janeiro",143 sem código,Registrar regra territorial,Exemplo de uso,2026-12-26
+Saneamento,T2,E,fossa_reported,Partially verified,Fossa sem tipo,Não distingue tecnologia,Testar alternativas,Exemplo de uso,2026-12-26
+Saneamento,T3,A,fossa_reported,Verified,84/221 e 185/333,"13,0 pp em casos completos",Manter filtros,Exemplo de uso,2026-12-26
+Saneamento,T4,C,C1–C3,Not identified,Sem fonte territorial nos trechos,Planos anteriores,Vincular nota técnica,Exemplo de uso,2026-12-26
+Saneamento,T5,C,C2–C6,Verified,R$ 876 pagos,Uma transação,Guardar IDs,Exemplo de uso,2026-12-26
+Notícias,T1,B,news_other,Partially verified,557 e 83 formulários,Conveniência,Guardar contexto,Exemplo de uso,2026-12-26
+Notícias,T2,E,news_other,Partially verified,Outro registra seleção,Canal desconhecido,Rever categorias,Exemplo de uso,2026-12-26
+Notícias,T3,B,news_other,Verified,223/555 e 24/83,Seleções múltiplas,Manter denominadores,Exemplo de uso,2026-12-26
+Notícias,T4,C,,Not applicable,Fora do caso documental,Sem busca,Definir corpus,Exemplo de uso,2026-12-26
+Notícias,T5,C,,Not applicable,Fora do caso documental,Sem busca,Definir ação,Exemplo de uso,2026-12-26

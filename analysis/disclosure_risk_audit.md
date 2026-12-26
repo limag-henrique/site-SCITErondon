@@ -1,16 +1,22 @@
-# Auditoria de risco de divulgação
+# Risco de divulgação • revisão de 26/12/2026
 
-## Resultado
+A base reduzida contém dados pseudonimizados. Remover nomes, contatos, texto livre, datas completas e coordenadas diminui o risco. Quem conhece horários ou a distribuição da equipe ainda pode reconhecer combinações raras. A localização do estudo é pública. O arquivo inclui respostas sensíveis sobre saúde e violência.
 
-- Identificadores diretos removidos: nomes, contatos, UUIDs, identificadores de submissão e texto livre.
-- Identificadores geográficos removidos: nomes de bairro, distrito, propriedade e coordenadas.
-- Identificadores temporais reduzidos: a data foi substituída por onda/interface; minuto e segundo foram eliminados.
-- Identificadores operacionais pseudonimizados: entrevistadores e territórios são códigos sem chave pública.
-- Tamanho domiciliar limitado superiormente a seis.
-- O arquivo foi verificado por padrões de e-mail e UUID, sem ocorrências.
+## Verificação quantitativa
 
-## Risco residual
+Agrupamos os 640 registros por combinações de atributos, contando ausências como uma categoria. A última coluna conta pessoas potencialmente distinguíveis em grupos com um a quatro registros. Cada linha inclui as variáveis da linha anterior.
 
-A pseudonimização preserva relações necessárias aos modelos ajustados, mas não transforma a base em estatística oficial nem elimina todo risco para agentes que já possuam informação auxiliar do trabalho de campo. A base deve ser usada exclusivamente para auditoria científica agregada. Tentativas de reidentificação, ligação com cadastros externos ou interpretação individual são incompatíveis com sua finalidade.
+| Campos | Grupos | Registros únicos | Registros em grupos menores que 5 |
+|---|---:|---:|---:|
+| Campanha, configuração e território | 13 | 0 | 0 |
+| Mais entrevistador | 158 | 46 | 258 |
+| Mais hora | 329 | 190 | 477 |
+| Mais tamanho do domicílio | 506 | 432 | 581 |
 
-As células pequenas de sobreposição entre agrupamento e interface são apresentadas somente porque constituem diagnóstico metodológico central da estrutura de clusters. Nenhuma chave nominal é disponibilizada, e o protótipo não mostra resultados sensíveis cruzados por agrupamento.
+Para repetir, use pandas e calcule n = frame.groupby(campos, dropna=False).size(), len(n), (n == 1).sum() e n[n < 5].sum(). Os campos são wave, interface, territory, interviewer, submission_hour e household_size.
+
+Unicidade indica possibilidade de distinção no arquivo. Não mede a probabilidade de identificar uma pessoa e não comprova anonimato. Não tentamos ligar registros a fontes externas. Cinco registros são um limiar de inspeção, sem garantia legal ou estatística.
+
+## Decisão e limites
+
+O CSV permanece no repositório por orientação dos autores. A publicação do site inclui apenas os materiais selecionados, sem o CSV individual. O histórico do Git continua acessível. Os cinco códigos permitem comparar áreas comuns. Os códigos de entrevistador e a hora sustentam o ajuste, mas são desnecessários para a leitura pública. Para divulgação ampla, priorizar os agregados e exemplos sintéticos. Antes de ampliar a distribuição, avaliar acesso controlado à hora e aos identificadores operacionais, autorização de reutilização e retenção com a instituição. Evitar republicar linhas ou cruzamentos sensíveis e nunca tentar identificar participantes.

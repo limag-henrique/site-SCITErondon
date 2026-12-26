@@ -1,0 +1,24 @@
+﻿indicator,column_1_based,export_label,positive_rule
+fossa_reported,72,REDE DE ESGOTO DA RESIDÊNCIA /FOSSA,Fossa sem tipo. Nome antigo septic.
+sewer_network,70,REDE DE ESGOTO DA RESIDÊNCIA /TEM REDE PÚBLICA DE ESGOTO,Seleção de rede pública.
+benefit_or_retirement,12,ALGUMA PESSOA EM CASA RECEBE AUXÍLIO FINANCEIRO DO GOVERNO?,Algum item de 13 a 19 marcado com resposta válida na pergunta principal.
+social_transfer,12,ALGUMA PESSOA EM CASA RECEBE AUXÍLIO FINANCEIRO DO GOVERNO?,Algum item de 15 a 19. Exclui aposentadoria e pensão por morte.
+low_income,24,A RENDA DA SUA FAMÍLIA EM CASA É:,Menor ou igual ao valor de R$ 1.500 impresso na pergunta.
+unemployed,11,TEM ALGUM ADULTO  DESEMPREGADO EM CASA?,Resposta válida diferente de nenhum.
+cadunico,22,VOCÊ OU ALGUÉM DA SUA CASA TEM CADASTRO NO CAD ÚNICO (cadastro do governo federal de famílias carentes/pobres),Sim.
+difficult_access,53,O ACESSO A SUA RESIDÊNCIA É:,"Terra, difícil ou outro no texto. É uma aproximação."
+health_problem,117,ALGUÉM NA SUA CASA TEM PROBLEMA DE SAÚDE ?,Inverso da marcação de nenhum (118).
+community_engagement,140,NA SUA COMUNIDADE/BAIRRO TEM ASSOCIAÇÃO DE MORADORES?,Sim para existência de associação. Não mede participação.
+manual_skill,95,ALGUÉM DA SUA CASA POSSUI HABILIDADE MANUAL ?,Inverso de nenhum (96).
+housing_risk,45,NA SUA RESIDÊNCIA TEM ALGUM PROBLEMA OU RISCO?,"Ao menos uma opção marcada de 47 a 51. Rachadura, afundamento, desabamento parcial, alagamento ou risco de desabamento do terreno."
+domestic_violence,137,NA SUA FAMÍLIA JÁ HOUVE ALGUM PROBLEMA DE VIOLÊNCIA DOMÉSTICA?,Sim.
+waste_separation,85,SUA FAMÍLIA FAZ SEPARAÇÃO DE LIXO EM CASA ? (lixo seco do resto de comida),Sim.
+hypertension,119,ALGUÉM NA SUA CASA TEM PROBLEMA DE SAÚDE ?/HIPERTENSÃO/ PRESSÃO ALTA,Marcação de hipertensão.
+recycling,86,EM SUA CASA APROVEITAM MATERIAIS RECICLÁVEIS PARA OURO USO OU PARA VENDA?,Sim.
+artistic_skill,107,ALGUÉM DA FAMÍLIA TEM HABILIDADE ARTÍSTICA?,Inverso de nenhum (108).
+water_network,55,ABASTECIMENTO DE ÁGUA DE SUA RESIDÊNCIA/ÁGUA ENCANADA DE REDE PÚBLICA,Marcação de rede pública.
+burning,80,DESTINO DO LIXO DA CASA /QUEIMADO,Marcação de queimado.
+diabetes,120,ALGUÉM NA SUA CASA TEM PROBLEMA DE SAÚDE ?/DIABETES,Marcação de diabetes.
+municipal_trash,77,DESTINO DO LIXO DA CASA /RECOLHIDO PELA PREFEITURA,Marcação de coleta municipal.
+garden,44,NA SUA RESIDÊNCIA TEM HORTA?,Sim.
+news_other,160,COMO VOCÊ FICA SABENDO DAS NOTÍCIAS DA SUA CIDADE/COMUNIDADE? /OUTRO,Marcação de outro. O canal específico é desconhecido.

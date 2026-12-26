@@ -1,4 +1,4 @@
-"""Regenerate manuscript statistics from the local XLSX source."""
+"""Regenerate manuscript statistics from the reduced analytical CSV."""
 
 from __future__ import annotations
 
@@ -32,9 +32,9 @@ def classify_interface(submission_time: Any) -> Optional[str]:
     parsed = datetime.fromisoformat(str(submission_time).replace("Z", "+00:00"))
     if parsed.year != 2026 or parsed.month != 1:
         return None
-    if parsed.day <= 17:
+    if 15 <= parsed.day <= 17:
         return "evento"
-    if parsed.day >= 19:
+    if 19 <= parsed.day <= 22:
         return "porta_a_porta"
     return None
 
@@ -330,6 +330,7 @@ def _two_proportion(left: pd.Series, right: pd.Series) -> dict[str, float | int]
     se = math.sqrt(pooled * (1 - pooled) * (1 / n_a + 1 / n_b))
     z = (p_b - p_a) / se if se else 0.0
     p_value = math.erfc(abs(z) / math.sqrt(2))
+    # Newcombe (1998), method 10. Combine Wilson distances without continuity correction.
     low_a, high_a = _wilson(a, n_a)
     low_b, high_b = _wilson(b, n_b)
     return {
@@ -338,8 +339,8 @@ def _two_proportion(left: pd.Series, right: pd.Series) -> dict[str, float | int]
         "door_n": n_b,
         "door_proportion": p_b,
         "difference": p_b - p_a,
-        "ci_low": low_b - high_a,
-        "ci_high": high_b - low_a,
+        "ci_low": p_b - p_a - math.hypot(p_b - low_b, high_a - p_a),
+        "ci_high": p_b - p_a + math.hypot(high_b - p_b, p_a - low_a),
         "p": p_value,
         "cramers_v": math.sqrt(z * z / (n_a + n_b)),
     }
@@ -375,11 +376,7 @@ def _design_matrix(data: pd.DataFrame, extras: list[str] | None = None) -> tuple
     return np.column_stack(columns), names
 
 
-def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = None) -> dict[str, Any]:
-    required = [outcome, "interface", "territory", "interviewer", "submission_hour"] + (extras or [])
-    model_data = data.dropna(subset=required).copy()
-    y = model_data[outcome].astype(float).to_numpy()
-    x, names = _design_matrix(model_data, extras)
+def _fit_logit(x, y):
     beta = np.zeros(x.shape[1])
     for _ in range(100):
         eta = np.clip(x @ beta, -30, 30)
@@ -390,9 +387,19 @@ def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = 
         update = np.linalg.pinv(information) @ score
         beta_next = beta + update
         if np.max(np.abs(beta_next - beta)) < 1e-8:
-            beta = beta_next
-            break
+            return beta_next, True
         beta = beta_next
+    return beta, False
+
+
+def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = None, *, adjusted=True) -> dict[str, Any]:
+    required = [outcome, "interface", "territory", "interviewer", "submission_hour"] + (extras or [])
+    model_data = data.dropna(subset=required).copy()
+    y = model_data[outcome].astype(float).to_numpy()
+    x, names = _design_matrix(model_data, extras)
+    if not adjusted:
+        x = x[:, :2]
+    beta, converged = _fit_logit(x, y)
     probability = 1 / (1 + np.exp(-np.clip(x @ beta, -30, 30)))
     weights = np.clip(probability * (1 - probability), 1e-8, None)
     bread = np.linalg.pinv(x.T @ (weights[:, None] * x))
@@ -413,7 +420,21 @@ def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = 
     statistic = estimate / std_error if std_error else np.nan
     reference_df = cluster_count - 1
     critical = float(student_t.ppf(0.975, df=reference_df))
+    # Standardize over the same complete cases, keeping covariates fixed.
+    means, gradients = [], []
+    for setting in (0, 1):
+        design = x.copy()
+        design[:, position] = setting
+        pred = 1 / (1 + np.exp(-np.clip(design @ beta, -30, 30)))
+        means.append(pred.mean())
+        gradients.append((pred * (1 - pred)) @ design / len(pred))
+    gradient = gradients[1] - gradients[0]
+    margin = means[1] - means[0]
+    half = critical * math.sqrt(max(gradient @ covariance @ gradient, 0))
     return {
+        "standardized_pp": 100 * margin,
+        "standardized_low_pp": 100 * (margin - half),
+        "standardized_high_pp": 100 * (margin + half),
         "n": int(len(model_data)),
         "clusters": cluster_count,
         "or": math.exp(estimate),
@@ -421,30 +442,30 @@ def _cluster_logit(data: pd.DataFrame, outcome: str, extras: list[str] | None = 
         "ci_high": math.exp(estimate + critical * std_error),
         "p": float(2 * student_t.sf(abs(statistic), df=reference_df)) if not math.isnan(statistic) else np.nan,
         "reference_df": reference_df,
-        "converged": True,
+        "converged": converged,
     }
 
 
 STUDY_1_OUTCOMES = [
     ("septic", "Fossa"),
-    ("sewer_network", "Rede publica de esgoto"),
-    ("benefit_or_retirement", "Algum beneficio ou aposentadoria"),
-    ("social_transfer", "Transferencia social"),
-    ("low_income", "Renda ate R$ 1.500"),
+    ("sewer_network", "Rede pública de esgoto"),
+    ("benefit_or_retirement", "Algum benefício ou aposentadoria"),
+    ("social_transfer", "Transferência social"),
+    ("low_income", "Renda até R$ 1.500"),
     ("unemployed", "Ao menos um adulto desempregado"),
-    ("cadunico", "Inscricao no CadUnico"),
-    ("difficult_access", "Acesso dificil"),
-    ("health_problem", "Problema de saude"),
-    ("community_engagement", "Participacao comunitaria"),
+    ("cadunico", "Inscrição no CadUnico"),
+    ("difficult_access", "Rua de terra ou outro acesso selecionado"),
+    ("health_problem", "Problema de saúde"),
+    ("community_engagement", "Associação de moradores no bairro"),
     ("manual_skill", "Habilidade manual"),
     ("housing_risk", "Algum risco habitacional"),
-    ("domestic_violence", "Violencia domestica"),
-    ("waste_separation", "Separacao de residuos"),
-    ("hypertension", "Hipertensao"),
-    ("recycling", "Reaproveitamento de reciclaveis"),
-    ("artistic_skill", "Habilidade artistica"),
-    ("water_network", "Agua de rede publica"),
-    ("burning", "Queima de residuos"),
+    ("domestic_violence", "Violência doméstica"),
+    ("waste_separation", "Separação de resíduos"),
+    ("hypertension", "Hipertensão"),
+    ("recycling", "Reaproveitamento de recicláveis"),
+    ("artistic_skill", "Habilidade artística"),
+    ("water_network", "Água de rede pública"),
+    ("burning", "Queima de resíduos"),
     ("diabetes", "Diabetes"),
 ]
 
@@ -465,19 +486,19 @@ def _study_1(january: pd.DataFrame) -> dict[str, Any]:
 
 def _descriptive(january: pd.DataFrame) -> dict[str, Any]:
     selected = [
-        ("low_income", "Renda ate R$ 1.500"),
+        ("low_income", "Renda até R$ 1.500"),
         ("unemployed", "Ao menos um adulto desempregado"),
-        ("cadunico", "Inscricao no CadUnico"),
-        ("social_transfer", "Transferencia social"),
-        ("benefit_or_retirement", "Algum beneficio ou aposentadoria"),
-        ("water_network", "Agua de rede publica"),
-        ("sewer_network", "Rede publica de esgoto"),
+        ("cadunico", "Inscrição no CadUnico"),
+        ("social_transfer", "Transferência social"),
+        ("benefit_or_retirement", "Algum benefício ou aposentadoria"),
+        ("water_network", "Água de rede pública"),
+        ("sewer_network", "Rede pública de esgoto"),
         ("septic", "Fossa"),
-        ("municipal_trash", "Coleta municipal de residuos"),
-        ("burning", "Queima de residuos"),
-        ("waste_separation", "Separacao de residuos"),
-        ("health_problem", "Problema de saude no domicilio"),
-        ("hypertension", "Hipertensao"),
+        ("municipal_trash", "Coleta municipal de resíduos"),
+        ("burning", "Queima de resíduos"),
+        ("waste_separation", "Separação de resíduos"),
+        ("health_problem", "Problema de saúde no domicilio"),
+        ("hypertension", "Hipertensão"),
         ("diabetes", "Diabetes"),
     ]
     return {
@@ -532,9 +553,9 @@ def _mean_with_minimum(data: pd.DataFrame, minimum: int) -> pd.Series:
 
 def _study_3(january: pd.DataFrame, july: pd.DataFrame) -> dict[str, Any]:
     outcomes = STUDY_1_OUTCOMES + [
-        ("municipal_trash", "Coleta municipal de residuos"),
+        ("municipal_trash", "Coleta municipal de resíduos"),
         ("garden", "Horta"),
-        ("news_other", "Outro como canal de informacao"),
+        ("news_other", "Outro como canal de informação"),
     ]
     rows = []
     for column, label in outcomes:

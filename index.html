@@ -4,147 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#163f5c">
-  <meta name="description" content="Pacote territorial anonimizado com dados agregados para auditoria científica.">
-  <title>Painel territorial anonimizado</title>
+  <meta name="description" content="Veja como as respostas de duas campanhas em Montalvânia ajudam a entender os limites dos dados municipais.">
+  <title>SCITE | Diagnóstico territorial de Montalvânia</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar">
     <div>
-      <p class="eyebrow">Protótipo demonstrável — operação territorial de diagnóstico socioambiental</p>
-      <h1>Painel territorial anonimizado</h1>
-      <p class="subtitle">Indicadores territoriais agregados e explicáveis</p>
+      <p class="eyebrow">SCITE · Montalvânia, MG · 2026</p>
+      <h1>Diagnóstico territorial</h1>
+      <p class="subtitle">O que os moradores relataram e como interpretar os dados</p>
     </div>
-    <div class="status"><span class="dot"></span> Dados locais disponíveis</div>
+    <a class="status" href="research/TEA.pdf">Ler o artigo em inglês (PDF)</a>
   </header>
 
-  <div class="warning" role="alert">
-    <strong>Aviso metodológico:</strong> os 557 questionários (amostra total) e os 83 do diagnóstico porta a porta formam amostras de conveniência. Percentuais descrevem a amostra e não estimam a população municipal.
-  </div>
-
-  <nav class="tabs" aria-label="Seções do protótipo">
-    <button data-tab="territorio">Visão territorial</button>
-    <button data-tab="diagnostico">Diagnóstico social</button>
-    <button data-tab="cadastro">Localidades e serviços</button>
-    <button data-tab="comparacao">Interfaces de coleta</button>
-    <button data-tab="metodologia">Fichas metodológicas</button>
-    <button data-tab="contestacao">Contestação comunitária</button>
+  <nav class="tabs" aria-label="Seções do painel">
+    <button data-tab="territorio">Visão geral</button>
+    <button data-tab="comparacao">Coleta em janeiro</button>
+    <button data-tab="diagnostico">Respostas de julho</button>
+    <button data-tab="metodologia">Método e arquivos</button>
+    <button data-tab="cadastro">Serviços locais</button>
+    <button data-tab="contestacao">Correções</button>
   </nav>
 
   <main>
-    <!-- ============ VISÃO TERRITORIAL ============ -->
+    <p class="warning">As equipes ouviram quem estava disponível. Por isso, os percentuais descrevem as respostas coletadas e não representam toda a população do município.</p>
     <section id="territorio" class="panel">
       <div class="kpis">
-        <article><span>Questionários analíticos</span><strong>557</strong><small>222 em eventos; 335 porta a porta/distritos</small></article>
-        <article><span>Diagnóstico porta a porta</span><strong>83</strong><small>questionários detalhados com dados socioeconômicos</small></article>
-        <article><span>Estratos publicados</span><strong id="kpi-localidades">3</strong><small>áreas urbana, distrital e rural agregadas</small></article>
-        <article><span>Proteção territorial</span><strong id="kpi-cobertura">100%</strong><small>microterritórios e coordenadas suprimidos</small></article>
-        <article class="alert-card"><span>Resíduo de esquema</span><strong>40,6%</strong><small>"outro" em notícias supera o limite de 20%</small></article>
-        <article class="highlight-card"><span>Fossa predominante</span><strong>57,8%</strong><small>dos domicílios na amostra porta a porta</small></article>
+        <article><span>Janeiro · primeira campanha</span><strong>557 questionários</strong><small>222 em eventos e espaços públicos e 335 em visitas a casas e distritos.</small></article>
+        <article><span>Julho · segunda campanha</span><strong>83 questionários</strong><small>A equipe voltou a algumas localidades. Não sabemos se ouviu as mesmas pessoas.</small></article>
       </div>
       <div class="grid-2">
         <article class="map-card">
-          <div class="card-head"><div><h2>Geografia protegida</h2><p>O local é apresentado como Município A, no norte de Minas Gerais; coordenadas, propriedades e microterritórios não são publicados.</p></div><span class="badge">Anonimizado</span></div>
-          <div class="callout"><strong>Unidade pública:</strong> resultados municipais agregados e estratos opacos T01–T05. A versão pública não permite navegar até bairros, distritos, comunidades ou domicílios.</div>
-          <p class="source">Critério: minimização de dados e supressão de células territoriais pequenas.</p>
+          <h2>O que muda quando a equipe vai até as casas?</h2>
+          <p>Em janeiro, a proporção de respostas “fossa” foi maior em casas e distritos do que nos eventos. A pergunta não distinguia fossas sépticas de rudimentares.</p>
+          <div id="fossa"></div>
+          <p>Antes de arredondar os percentuais, calculamos uma diferença de <strong>17,5 pontos percentuais</strong>. Ao considerar apenas registros com território disponível, ela caiu para <strong>13,0 pontos percentuais</strong>, antes de qualquer ajuste estatístico.</p>
+          <p>Os grupos também diferiam quanto ao período, aos locais e aos entrevistadores. Por isso, não dá para atribuir a diferença apenas à forma de coleta.</p>
+          <a href="#comparacao">Comparar as respostas de janeiro</a>
         </article>
         <aside class="side-card">
-          <h2>Camadas de equidade</h2>
-          <p>Camadas geográficas detalhadas permanecem fora do pacote cego. O protótipo conserva somente indicadores agregados e fichas metodológicas.</p>
-          <div class="formula">
-            <strong>Desvantagem territorial</strong>
-            <span>tempo + irregularidade + vulnerabilidade + baixa cobertura informacional</span>
-          </div>
-          <button class="primary" id="exportar">Gerar ficha da visão atual</button>
+          <h2>Como as notícias chegam aos moradores?</h2>
+          <p>Ao responder sobre as fontes de notícias, parte das pessoas marcou “outro”.</p>
+          <dl class="counts">
+            <dt>Janeiro</dt><dd>223 de 555 <strong>40,2%</strong></dd>
+            <dt>Julho</dt><dd>24 de 83 <strong>28,9%</strong></dd>
+          </dl>
+          <p>O registro não informa qual era o canal. Por isso, não podemos contar essas respostas como uso de redes sociais.</p>
+          <a href="#diagnostico">Explorar as respostas de julho</a>
         </aside>
       </div>
+      <div class="callout">
+        <h2>O que os registros de saneamento mostram?</h2>
+        <p>Em junho de 2026, a prefeitura pagou R$ 876 por uma mangueira para a manutenção de um equipamento que esvazia fossas. O <a href="https://transparencia.pmmontalvania.contassconsultoria.com.br/despesas/moredetails/58268">empenho 4938/2026</a> permite conferir essa despesa. A justificativa não cita um levantamento local que tenha orientado a decisão. Como os planos são anteriores à pesquisa, eles também não permitem avaliar o uso desses questionários.</p>
+        <a href="#metodologia">Entender as etapas da análise</a>
+      </div>
+      <button class="primary" id="exportar">Baixar resumo em texto</button>
     </section>
 
     <!-- ============ DIAGNÓSTICO SOCIAL ============ -->
     <section id="diagnostico" class="panel" hidden>
-      <div class="card-head"><div><h2>Diagnóstico Social — Amostra porta a porta</h2><p>Dados de 83 questionários aplicados em áreas agregadas do Município A. Amostra de conveniência.</p></div><span class="badge">n=83</span></div>
+      <div class="card-head"><div><h2>O que as pessoas relataram em julho?</h2><p>Cada gráfico mostra quantas respostas entraram na conta. Quando era possível marcar mais de uma opção, a soma pode passar de 100%.</p></div><span class="badge">83 questionários</span></div>
 
       <div class="diag-grid">
         <!-- Renda -->
         <article class="diag-card">
-          <h3>💰 Renda familiar</h3>
-          <p class="diag-sub">Distribuição por faixa de salário mínimo (n=82)</p>
+          <h3>Renda familiar</h3>
+          <p class="diag-sub">78 respostas com renda informada. O formulário usava R$ 1.500 como referência.</p>
           <div id="chart-renda" class="chart-container"></div>
         </article>
 
         <!-- Saneamento - Esgoto -->
         <article class="diag-card">
-          <h3>🚿 Esgotamento sanitário</h3>
-          <p class="diag-sub">Tipo de esgoto por domicílio (n=83)</p>
+          <h3>Esgotamento sanitário</h3>
+          <p class="diag-sub">Opções mais citadas em 83 respostas. O tipo de fossa não foi registrado.</p>
           <div id="chart-esgoto" class="chart-container"></div>
         </article>
 
         <!-- Saneamento - Lixo -->
         <article class="diag-card">
-          <h3>🗑️ Destino do lixo</h3>
-          <p class="diag-sub">Como os domicílios descartam resíduos (n=83)</p>
+          <h3>Destino do lixo</h3>
+          <p class="diag-sub">Opções mais citadas em 82 respostas</p>
           <div id="chart-lixo" class="chart-container"></div>
         </article>
 
         <!-- Moradia -->
         <article class="diag-card">
-          <h3>🏠 Tipo de moradia</h3>
-          <p class="diag-sub">Propriedade da residência (n=83)</p>
+          <h3>Tipo de moradia</h3>
+          <p class="diag-sub">Condição de ocupação em 83 respostas</p>
           <div id="chart-moradia" class="chart-container"></div>
         </article>
 
         <!-- Avaliação de Serviços -->
         <article class="diag-card wide">
-          <h3>⭐ Avaliação de serviços públicos</h3>
-          <p class="diag-sub">Percepção dos respondentes sobre serviços municipais</p>
-          <div id="chart-servicos" class="chart-container"></div>
+          <h3>Avaliação de serviços públicos</h3>
+          <p class="diag-sub">Número de respostas em cada categoria. A última opção inclui quem não conhece o serviço ou não soube avaliar.</p>
+          <div id="chart-servicos" class="chart-container" role="region" aria-label="Avaliação dos serviços" tabindex="0"></div>
         </article>
 
         <!-- Gestão da prefeitura -->
         <article class="diag-card">
-          <h3>🏛️ Gestão da prefeitura</h3>
-          <p class="diag-sub">Avaliação da gestão municipal (n=83)</p>
+          <h3>Gestão da prefeitura</h3>
+          <p class="diag-sub">83 respostas sobre a gestão municipal</p>
           <div id="chart-gestao" class="chart-container"></div>
-        </article>
-
-        <!-- Vulnerabilidades -->
-        <article class="diag-card wide">
-          <h3>⚠️ Indicadores de vulnerabilidade</h3>
-          <p class="diag-sub">Sinais de vulnerabilidade social na amostra</p>
-          <div id="chart-vulnerabilidade" class="chart-container"></div>
         </article>
 
         <!-- Composição familiar -->
         <article class="diag-card">
-          <h3>👨‍👩‍👧‍👦 Composição familiar</h3>
-          <p class="diag-sub">Pessoas por domicílio (n=83)</p>
+          <h3>Composição familiar</h3>
+          <p class="diag-sub">Número de moradores em 83 respostas</p>
           <div id="chart-familia" class="chart-container"></div>
+        </article>
+
+        <!-- Vulnerabilidades -->
+        <article class="diag-card wide">
+          <h3>Trabalho e participação na comunidade</h3>
+          <p class="diag-sub">Cada linha mostra quantas pessoas marcaram a opção entre as que responderam à pergunta.</p>
+          <div id="chart-vulnerabilidade" class="chart-container"></div>
         </article>
 
         <!-- Lazer -->
         <article class="diag-card">
-          <h3>🎯 Espaços de lazer</h3>
-          <p class="diag-sub">Espaços identificados pelos respondentes (n=82)</p>
+          <h3>Espaços de lazer</h3>
+          <p class="diag-sub">Locais mais citados em 82 respostas</p>
           <div id="chart-lazer" class="chart-container"></div>
         </article>
 
         <!-- Pedidos de melhorias -->
         <article class="diag-card">
-          <h3>📣 Para quem pedem melhorias</h3>
-          <p class="diag-sub">Destinatários das demandas comunitárias (n=82)</p>
+          <h3>A quem os moradores pedem melhorias?</h3>
+          <p class="diag-sub">82 respostas sobre os pedidos de melhoria</p>
           <div id="chart-melhorias" class="chart-container"></div>
         </article>
       </div>
 
-      <div class="callout">
-        <strong>Nota de leitura:</strong> os percentuais referem-se apenas à amostra de conveniência (83 questionários da segunda onda). Não devem ser generalizados para a população do Município A.
-      </div>
+      <p class="callout">Os gráficos usam a planilha da segunda campanha. Algumas perguntas, como a avaliação dos serviços, aparecem só neste painel. <a href="research/B.csv">Baixar os 23 indicadores comparados entre janeiro e julho (CSV)</a></p>
     </section>
 
     <!-- ============ CADASTRO ============ -->
     <section id="cadastro" class="panel" hidden>
-      <div class="card-head"><div><h2>Cadastro de localidades e serviços</h2><p>Registros demonstrativos, armazenados no navegador.</p></div><button class="primary" id="novo-registro">Novo registro</button></div>
+      <div class="card-head"><div><h2>Cadastro de localidades e serviços</h2><p>Estes exemplos ficam apenas neste navegador. Use dados fictícios. Alterações aqui não afetam os resultados da pesquisa.</p></div><button class="primary" id="novo-registro">Novo registro</button></div>
       <div class="table-wrap"><table><thead><tr><th>Localidade</th><th>Tipo</th><th>Serviço</th><th>Regularidade</th><th>Fonte</th><th>Ação</th></tr></thead><tbody id="cadastro-body"></tbody></table></div>
       <form id="cadastro-form" class="form-grid" hidden>
         <label>Localidade<input name="localidade" required></label>
@@ -157,14 +157,47 @@
 
     <!-- ============ COMPARAÇÃO ============ -->
     <section id="comparacao" class="panel" hidden>
-      <div class="card-head"><div><h2>Comparação entre interfaces de coleta</h2><p>Diferenças descritivas; não representam efeito causal puro do método.</p></div><span class="badge">n válido varia por item</span></div>
+      <div class="card-head"><div><h2>Como as respostas variaram em janeiro?</h2><p>As barras mostram a parcela que marcou cada resposta. As frações indicam quantas pessoas marcaram a opção entre as que responderam à pergunta.</p></div></div>
       <div id="bars" class="bars"></div>
-      <div class="callout"><strong>Leitura operacional:</strong> a coleta domiciliar/distrital tornou mais visíveis fossa, proteção social e desemprego, enquanto a coleta em eventos registrou mais rede pública de esgoto. A diferença orienta busca ativa e auditoria de cobertura, não uma generalização populacional.</div>
+      <div class="callout">
+        <h2>Por que o grupo analisado muda?</h2>
+        <p>Dos 557 registros, 143 ficaram sem código de território na base de análise. Foram 46 dos 222 em eventos e 97 dos 335 em casas e distritos. Na planilha original, 133 desses 143 registros tinham texto no campo de território e 10 estavam em branco. Ao todo, 414 receberam um código para a análise.</p>
+        <p>Para a pergunta sobre fossa, havia 411 respostas nesse grupo. Em eventos, 58 de 175 marcaram a opção. Em casas e distritos, foram 109 de 236. Por isso, a diferença caiu de 17,5 para 13,0 pontos percentuais só com a mudança do grupo.</p>
+        <p>Os cinco primeiros indicadores passaram pelo critério estatístico aplicado às 20 comparações. Depois, a equipe levou em conta o território, o entrevistador e o horário. Em 11 dos 20 modelos, algumas combinações de respostas eram tão raras que o cálculo atingiu o limite de tentativas sem se estabilizar. Dos nove modelos que concluíram o cálculo, nenhum passou pelo critério após a correção. Isso não prova que os grupos sejam iguais.</p>
+        <a href="research/A.csv">Baixar as 20 comparações de janeiro (CSV)</a>
+      </div>
     </section>
 
-    <!-- ============ METODOLOGIA ============ -->
     <section id="metodologia" class="panel" hidden>
-      <div class="card-head"><div><h2>Fichas metodológicas automáticas</h2><p>Cada indicador explicita definição, numerador, denominador, fonte, atualização, limitações e usos proibidos.</p></div></div>
+      <div class="grid-2">
+        <article class="map-card">
+          <h2>Como acompanhar um dado até uma decisão pública?</h2>
+          <p>A Auditoria de Evidências Territoriais (TEA, na sigla em inglês) organiza a análise em cinco perguntas. As três primeiras tratam dos questionários. As duas últimas examinam documentos públicos.</p>
+          <ol class="steps">
+            <li>Quem participou e como a equipe chegou a essas pessoas?</li>
+            <li>O formulário preservou o sentido da resposta?</li>
+            <li>É possível repetir o cálculo do indicador?</li>
+            <li>O plano cita a fonte que justificou a prioridade?</li>
+            <li>É possível ligar o plano ao orçamento e aos gastos?</li>
+          </ol>
+          <p>Em saneamento, a equipe confirmou uma despesa. Ainda assim, só conseguiu refazer parte do caminho entre planejamento e execução. O código orçamentário 17.512.0449 ajuda a localizar a atividade, mas não identifica a origem da prioridade nem comprova todos os vínculos entre as despesas.</p>
+          <a href="research/TEA.pdf">Ler o artigo em inglês (PDF)</a>
+        </article>
+        <aside class="side-card">
+          <h2>Arquivos da pesquisa</h2>
+          <ul class="files">
+            <li><a href="research/Suplemento.zip" download>Baixar suplementos (ZIP)</a></li>
+            <li><a href="research/D.md" download>Protocolo da auditoria (MD)</a></li>
+            <li><a href="research/audit.csv" download>Formulário para preencher (CSV)</a></li>
+            <li><a href="research/A.csv" download>Comparações de janeiro (CSV)</a></li>
+            <li><a href="research/B.csv" download>Janeiro e julho (CSV)</a></li>
+            <li><a href="research/B_geography.csv" download>Comparações por recorte territorial (CSV)</a></li>
+            <li><a href="research/B.svg">Gráfico dos 23 indicadores (SVG)</a></li>
+            <li><a href="research/C.csv" download>Documentos e limites da análise (CSV)</a></li>
+          </ul>
+        </aside>
+      </div>
+      <div class="card-head"><h2>Como ler os indicadores</h2></div>
       <div id="method-cards" class="method-grid"></div>
     </section>
 
@@ -172,28 +205,27 @@
     <section id="contestacao" class="panel" hidden>
       <div class="grid-2">
         <article class="side-card">
-          <h2>Correção ou contestação comunitária</h2>
-          <p>O envio não altera automaticamente o dado publicado. Ele abre uma trilha de revisão com justificativa e resposta.</p>
+          <h2>Anotar uma correção</h2>
+          <p>Este é um exercício. A anotação fica neste navegador e não é enviada à prefeitura ou à equipe do estudo.</p>
           <form id="contestacao-form" class="stack">
             <label>Localidade<input name="localidade" required></label>
             <label>Indicador ou serviço<input name="item" required></label>
             <label>Tipo<select name="tipo"><option>Correção factual</option><option>Atualização</option><option>Contestação metodológica</option><option>Solicitação de inclusão</option></select></label>
             <label>Relato<textarea name="relato" rows="5" required></textarea></label>
-            <label>Forma de retorno (opcional)<input name="contato"></label>
-            <button class="primary" type="submit">Registrar manifestação</button>
+            <button class="primary" type="submit">Salvar neste navegador</button>
           </form>
         </article>
         <aside class="side-card">
-          <h2>Trilha local</h2>
+          <h2>Anotações neste navegador</h2>
           <div id="manifestacoes" class="empty">Nenhuma manifestação registrada neste navegador.</div>
           <h3>Proteção de dados</h3>
-          <p>Não inclua diagnóstico individual, CPF, endereço residencial ou informação sensível desnecessária. A versão municipal deve adotar autenticação, controle de acesso, retenção limitada e resposta auditável.</p>
+          <p>Use exemplos fictícios. Deixe de fora nomes, documentos, endereços, contatos e informações pessoais.</p>
         </aside>
       </div>
     </section>
   </main>
 
-  <footer>Protótipo offline-first — operação territorial de diagnóstico socioambiental — versão de revisão</footer>
+  <footer>SCITE · Diagnóstico territorial de Montalvânia · 2026</footer>
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>

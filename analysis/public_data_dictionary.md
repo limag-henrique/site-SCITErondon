@@ -1,6 +1,6 @@
 # Dicionário da base analítica pública
 
-`public_analytic_data.csv` contém 640 registros analíticos: 557 da onda realizada em janeiro de 2026 e 83 de uma onda posterior. A transformação foi executada em ambiente privado; nenhuma chave entre códigos e pessoas ou territórios é publicada.
+`public_analytic_data.csv` contém 640 registros analíticos: 557 de janeiro e 83 de julho de 2026. A transformação foi executada em ambiente privado; nenhuma chave entre códigos e pessoas ou territórios é publicada.
 
 ## Campos de desenho
 
@@ -31,3 +31,10 @@ A versão pública não contém nome ou contato do respondente, localidade textu
 ## Uso responsável
 
 Os registros decorrem de amostragem de conveniência. Proporções descrevem a base observada e não estimam prevalências municipais. Os códigos `E` e `T` são estratos analíticos opacos e não devem ser vinculados a pessoas ou localidades.
+
+## Como ler os nomes antigos
+
+- O campo histórico septic é a seleção de fossa, sem informação sobre o tipo. As tabelas de pesquisa usam fossa_reported. Os nomes originais permanecem no CSV, no JSON e nos scripts para manter compatibilidade.
+- community_engagement indica se a pessoa relata uma associação de moradores no bairro. Não indica filiação nem participação.
+- difficult_access agrupa rua de terra, menção a difícil acesso e outro acesso. Não é avaliação pessoal de dificuldade.
+- O suplemento E apresenta as regras dos 23 indicadores. Os códigos são pseudônimos. Veja disclosure_risk_audit.md antes de reutilizar os dados.

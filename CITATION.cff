@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Cite the authors and the revision used."
+title: "Territorial Evidence Audit (TEA): Representation and Provenance Readiness in Municipal Information Systems"
+version: "1.0.0-sbsi2027"
+repository-code: "https://github.com/limag-henrique/site-SCITErondon"
+authors:
+  - family-names: Gusmão
+    given-names: Henrique Lima
+    orcid: "https://orcid.org/0009-0003-5884-2489"
+  - family-names: Cordeiro
+    given-names: Yasmim Araújo
+    orcid: "https://orcid.org/0009-0008-6843-2447"
+  - family-names: Koch
+    given-names: Beatriz Vasconcelos
+    orcid: "https://orcid.org/0009-0009-9904-0523"
+  - family-names: Santos
+    given-names: Gabriela Zaki Martins dos
+    orcid: "https://orcid.org/0009-0001-4006-9710"
+  - family-names: Guimarães
+    given-names: João Pedro de Castro
+    orcid: "https://orcid.org/0009-0001-4680-5221"

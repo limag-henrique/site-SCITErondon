@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="870" viewBox="0 0 940 870" role="img" aria-labelledby="title desc">
+<title id="title">Julho menos janeiro, em pontos percentuais</title>
+<desc id="desc">Diferenças entre proporções de respostas válidas. Consulte B.csv para contagens e intervalos.</desc>
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#133648" font-size="16">
+<text x="24" y="36" font-size="23" font-weight="bold">O que mudou nas respostas entre janeiro e julho?</text>
+<text x="24" y="65">Julho menos janeiro, em pontos percentuais. As pessoas consultadas podem ter mudado.</text>
+<path d="M425 105v735" stroke="#d5e1e4"/><text x="425" y="98" text-anchor="middle">-15</text>
+<path d="M495 105v735" stroke="#d5e1e4"/><text x="495" y="98" text-anchor="middle">-10</text>
+<path d="M565 105v735" stroke="#d5e1e4"/><text x="565" y="98" text-anchor="middle">-5</text>
+<path d="M635 105v735" stroke="#183d52"/><text x="635" y="98" text-anchor="middle">0</text>
+<path d="M705 105v735" stroke="#d5e1e4"/><text x="705" y="98" text-anchor="middle">5</text>
+<path d="M775 105v735" stroke="#d5e1e4"/><text x="775" y="98" text-anchor="middle">10</text>
+<path d="M845 105v735" stroke="#d5e1e4"/><text x="845" y="98" text-anchor="middle">15</text>
+<text x="24" y="126">Queima de resíduos</text><path d="M635 121H767.2708461741657" stroke="#147667" stroke-width="9"/><text x="910" y="126" text-anchor="end">+9.45</text>
+<text x="24" y="158">Fossa (tipo não informado)</text><path d="M635 153H764.8551607150623" stroke="#147667" stroke-width="9"/><text x="910" y="158" text-anchor="end">+9.28</text>
+<text x="24" y="190">Renda até R$ 1.500</text><path d="M635 185H736.3751611516975" stroke="#147667" stroke-width="9"/><text x="910" y="190" text-anchor="end">+7.24</text>
+<text x="24" y="222">Inscrição no CadUnico</text><path d="M635 217H732.9562695225346" stroke="#147667" stroke-width="9"/><text x="910" y="222" text-anchor="end">+7.00</text>
+<text x="24" y="254">Rua de terra ou outro acesso selecionado</text><path d="M635 249H710.87305744718" stroke="#147667" stroke-width="9"/><text x="910" y="254" text-anchor="end">+5.42</text>
+<text x="24" y="286">Transferência social</text><path d="M635 281H709.574614598605" stroke="#147667" stroke-width="9"/><text x="910" y="286" text-anchor="end">+5.33</text>
+<text x="24" y="318">Violência doméstica</text><path d="M635 313H701.2715930902111" stroke="#147667" stroke-width="9"/><text x="910" y="318" text-anchor="end">+4.73</text>
+<text x="24" y="350">Diabetes</text><path d="M635 345H669.2879715583646" stroke="#147667" stroke-width="9"/><text x="910" y="350" text-anchor="end">+2.45</text>
+<text x="24" y="382">Habilidade artística</text><path d="M635 377H633.3577530875127" stroke="#147667" stroke-width="9"/><text x="910" y="382" text-anchor="end">-0.12</text>
+<text x="24" y="414">Água de rede pública</text><path d="M635 409H631.295152824946" stroke="#147667" stroke-width="9"/><text x="910" y="414" text-anchor="end">-0.26</text>
+<text x="24" y="446">Ao menos um adulto desempregado</text><path d="M635 441H610.6761542207074" stroke="#147667" stroke-width="9"/><text x="910" y="446" text-anchor="end">-1.74</text>
+<text x="24" y="478">Algum risco habitacional</text><path d="M635 473H609.2243019263989" stroke="#147667" stroke-width="9"/><text x="910" y="478" text-anchor="end">-1.84</text>
+<text x="24" y="510">Horta</text><path d="M635 505H588.1357863887984" stroke="#147667" stroke-width="9"/><text x="910" y="510" text-anchor="end">-3.35</text>
+<text x="24" y="542">Habilidade manual</text><path d="M635 537H576.6307123360042" stroke="#147667" stroke-width="9"/><text x="910" y="542" text-anchor="end">-4.17</text>
+<text x="24" y="574">Associação de moradores no bairro</text><path d="M635 569H565.1721109940288" stroke="#147667" stroke-width="9"/><text x="910" y="574" text-anchor="end">-4.99</text>
+<text x="24" y="606">Hipertensão</text><path d="M635 601H539.6020146158404" stroke="#147667" stroke-width="9"/><text x="910" y="606" text-anchor="end">-6.81</text>
+<text x="24" y="638">Coleta municipal de resíduos</text><path d="M635 633H533.7320595227613" stroke="#147667" stroke-width="9"/><text x="910" y="638" text-anchor="end">-7.23</text>
+<text x="24" y="670">Rede pública de esgoto</text><path d="M635 665H527.0055673959375" stroke="#147667" stroke-width="9"/><text x="910" y="670" text-anchor="end">-7.71</text>
+<text x="24" y="702">Reaproveitamento de recicláveis</text><path d="M635 697H520.4841713221601" stroke="#147667" stroke-width="9"/><text x="910" y="702" text-anchor="end">-8.18</text>
+<text x="24" y="734">Algum benefício ou aposentadoria</text><path d="M635 729H518.6287707139365" stroke="#147667" stroke-width="9"/><text x="910" y="734" text-anchor="end">-8.31</text>
+<text x="24" y="766">Separação de resíduos</text><path d="M635 761H480.3517143867091" stroke="#147667" stroke-width="9"/><text x="910" y="766" text-anchor="end">-11.05</text>
+<text x="24" y="798">Outro como canal de informação</text><path d="M635 793H477.29675458591123" stroke="#147667" stroke-width="9"/><text x="910" y="798" text-anchor="end">-11.26</text>
+<text x="24" y="830">Problema de saúde</text><path d="M635 825H431.48429784712613" stroke="#147667" stroke-width="9"/><text x="910" y="830" text-anchor="end">-14.54</text>
+</g></svg>

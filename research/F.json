@@ -1,0 +1,69 @@
+{
+  "version": "v1.0.0-sbsi2027",
+  "type": "illustrative record",
+  "DR1": {
+    "period": "2026-01",
+    "territory": "shared codes available for 414 of 557",
+    "configurations": [
+      "event",
+      "household"
+    ]
+  },
+  "DR2": {
+    "form_version": "same marker in exports, original form unavailable",
+    "label": "Fossa",
+    "meaning": "type unknown"
+  },
+  "DR3": {
+    "indicator": "fossa_reported",
+    "legacy": "septic",
+    "source": "public_analytic_data.csv",
+    "script": "analysis/reproduce.py",
+    "counts": [
+      [
+        84,
+        221
+      ],
+      [
+        185,
+        333
+      ]
+    ]
+  },
+  "DR4": {
+    "status": "Not identified",
+    "checked": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "indicator_source": null
+  },
+  "DR5": {
+    "program": "0449",
+    "action": "2153",
+    "appropriation": "1231",
+    "commitment": "4938/2026",
+    "settlement": "882896",
+    "payment": "883656",
+    "amount_BRL": 876,
+    "source": "C4"
+  },
+  "PROV_mapping": {
+    "Entity": [
+      "questionnaire",
+      "analytical file",
+      "indicator",
+      "plan",
+      "payment record"
+    ],
+    "Activity": [
+      "collection",
+      "processing"
+    ],
+    "Agent": [
+      "field team",
+      "analyst"
+    ]
+  }
+}

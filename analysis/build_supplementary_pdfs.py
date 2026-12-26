@@ -162,10 +162,10 @@ def build_methodological_supplement():
     doc = document(target, "Material metodológico complementar")
     rows = [
         ["Componente", "Tratamento público", "Limitação"],
-        ["Indicadores", "Variáveis binárias e agregadas, com códigos opacos.", "Não permitem localizar pessoas ou áreas pequenas."],
+        ["Indicadores", "Variáveis binárias e agregadas, com códigos opacos.", "Combinações de campos ainda podem distinguir participantes."],
         ["Interfaces", "Comparação entre coleta em espaços públicos e abordagem domiciliar.", "Diferenças são descritivas, não causais."],
-        ["Calendário", "Atividade realizada em janeiro de 2026.", "Datas detalhadas não são publicadas."],
-        ["Participação comunitária", "Indicador binário de participação informada.", "Não permite inferir grupos, entidades ou vínculos."],
+        ["Calendário", "Atividade realizada em janeiro de 2026.", "As datas definem o tipo de abordagem."],
+        ["Associação de moradores", "Indica se a pessoa relata uma associação no bairro.", "Não mede participação individual."],
         ["Privacidade", "Dados reduzidos, sem texto livre ou identificadores diretos.", "Combinações raras permanecem sujeitas a risco residual."],
     ]
     table = Table(
@@ -190,6 +190,9 @@ def build_methodological_supplement():
             BODY,
         ),
         table,
+        Paragraph("Como comparar as respostas", SUBTITLE),
+        Paragraph("O intervalo de 95% para a diferença usa o método 10 de Newcombe. Para fossa, a diferença foi de 17,5 pontos percentuais (9,1 a 25,6). Entre os registros que puderam entrar no modelo, foi de 13,0 pontos antes do ajuste.", BODY),
+        Paragraph("Dos 20 modelos, 11 atingiram o limite de iterações. Consulte os diagnósticos no suplemento A antes de interpretar os resultados.", BODY),
     ]
     doc.build(story, onFirstPage=metadata, onLaterPages=metadata)
 
@@ -218,13 +221,13 @@ def build_methodological_notes():
             "Essa percepção é tratada como evidência qualitativa situada: ela ajuda a formular mecanismos plausíveis de seleção e resposta, mas não demonstra que a interface causou as diferenças observadas.",
             BODY,
         ),
-        Paragraph("Fricção do esquema", SUBTITLE),
+        Paragraph("O que a pergunta permite saber", SUBTITLE),
         Paragraph(
             "A documentação metodológica indica que a pergunta sobre canais de informação não oferecia uma opção específica para redes sociais. A observação motivou a auditoria da categoria residual 'outro'. "
-            "O percentual residual não é reinterpretado retrospectivamente como prevalência de uso de redes sociais; ele é evidência de perda de especificidade semântica do instrumento.",
+            "O percentual residual não é reinterpretado retrospectivamente como prevalência de uso de redes sociais; os dados disponíveis não detalham qual canal foi escolhido.",
             BODY,
         ),
-        Paragraph("Caso sentinela de saneamento", SUBTITLE),
+        Paragraph("Exemplo de saneamento", SUBTITLE),
         Paragraph(
             "Registros de campo sobre esgotamento, resíduos e diferenças territoriais justificaram a escolha de saneamento como caso documental sentinela. As observações não são medidas técnicas de infraestrutura, qualidade da água ou prevalência municipal e devem ser trianguladas com registros administrativos e verificação especializada.",
             BODY,
